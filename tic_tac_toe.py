@@ -14,3 +14,24 @@ def display_board():
     print("---+---+---")
     print(f" {board[6]} | {board[7]} | {board[8]} ")
     print("\n")
+
+
+# Check whether a move is valid
+def is_valid_move(position):
+    return 0 <= position < 9 and board[position] == " "
+
+
+# Get the human player's move
+def human_move():
+    while True:
+        try:
+            position = int(input("Enter your move (1-9): ")) - 1
+
+            if is_valid_move(position):
+                board[position] = "X"
+                break
+            else:
+                print("Invalid move! Choose an empty position.")
+
+        except ValueError:
+            print("Please enter a valid number.")
